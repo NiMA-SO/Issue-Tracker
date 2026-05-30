@@ -10,6 +10,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { createIssueSchema } from "@/app/validationSchemas";
 import { z } from "zod";
 import ErrorMessage from "@/app/components/ErrorMessage";
+import Spinner from "@/app/components/Spinner";
 
 // interface IssueForm {
 //   title: string;
@@ -17,30 +18,36 @@ import ErrorMessage from "@/app/components/ErrorMessage";
 // }
 type IssueForm = z.infer<typeof createIssueSchema>;
 
-
-
 const NewIssuePage = () => {
   const router = useRouter();
-  const { register, control, handleSubmit, formState: { errors } } = useForm<IssueForm>({
-    resolver: zodResolver(createIssueSchema)
+  const {
+    register,
+    control,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<IssueForm>({
+    resolver: zodResolver(createIssueSchema),
   });
-  const [error , setError] = useState('')
+  const [error, setError] = useState("");
+  const [isSubmitting, setSubmitting] = useState(false);
 
   return (
-    <Flex direction={"column"} className="container mx-auto space-y-4" >
-      {error && <Callout.Root color="red" className="max-w-[600px]">
-        <Callout.Text>
-          {error}
-        </Callout.Text>
-      </Callout.Root>}
+    <Flex direction={"column"} className="container mx-auto space-y-4">
+      {error && (
+        <Callout.Root color="red" className="max-w-[600px]">
+          <Callout.Text>{error}</Callout.Text>
+        </Callout.Root>
+      )}
       <form
         className="space-y-4 max-w-[600px]"
         onSubmit={handleSubmit(async (data) => {
           try {
+            setSubmitting(true);
             await axios.post("/api/issues", data);
             router.push("/issues");
           } catch (error: any) {
-            setError('An unexpected error occurred. ')
+            setSubmitting(false);
+            setError("An unexpected error occurred. ");
           }
         })}
       >
@@ -58,7 +65,9 @@ const NewIssuePage = () => {
           )}
         />
         <ErrorMessage>{errors.description?.message}</ErrorMessage>
-        <Button>Submit New Issue</Button>
+        <Button disabled={isSubmitting}>
+          Submit New Issue{isSubmitting && <Spinner />}
+        </Button>
       </form>
     </Flex>
   );
