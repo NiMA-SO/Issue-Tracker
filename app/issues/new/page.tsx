@@ -31,6 +31,17 @@ const NewIssuePage = () => {
   const [error, setError] = useState("");
   const [isSubmitting, setSubmitting] = useState(false);
 
+  const onSubmit = handleSubmit(async (data) => {
+    try {
+      setSubmitting(true);
+      await axios.post("/api/issues", data);
+      router.push("/issues");
+    } catch (error: any) {
+      setSubmitting(false);
+      setError("An unexpected error occurred. ");
+    }
+  });
+
   return (
     <Flex direction={"column"} className="container mx-auto space-y-4">
       {error && (
@@ -38,19 +49,7 @@ const NewIssuePage = () => {
           <Callout.Text>{error}</Callout.Text>
         </Callout.Root>
       )}
-      <form
-        className="space-y-4 max-w-[600px]"
-        onSubmit={handleSubmit(async (data) => {
-          try {
-            setSubmitting(true);
-            await axios.post("/api/issues", data);
-            router.push("/issues");
-          } catch (error: any) {
-            setSubmitting(false);
-            setError("An unexpected error occurred. ");
-          }
-        })}
-      >
+      <form className="space-y-4 max-w-[600px]" onSubmit={onSubmit}>
         <TextField.Root
           placeholder="Title"
           type="text"
