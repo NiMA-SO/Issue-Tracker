@@ -1,13 +1,11 @@
-'use client'
-import React from 'react'
-import { Button } from '@radix-ui/themes'
-import Link from 'next/link'
+// app/issues/page.tsx (Server Component - بدون 'use client')
+import { prisma } from "@/prisma/client";
+import IssuesClient from "./IssuesClient";
 
 
-const IssuesPage = () => {
-  return (
-    <div><Button><Link href={'/issues/new'}>New Issue</Link></Button></div>
-  )
-}
+const IssuesPage = async () => {
+  const issues = await prisma.issue.findMany();
+  return <IssuesClient issues={issues} />;
+};
 
-export default IssuesPage
+export default IssuesPage;
