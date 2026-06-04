@@ -1,8 +1,10 @@
 "use client";
-import { Badge, Button, Table } from "@radix-ui/themes";
-import Link from "next/link";
+import { Table } from "@radix-ui/themes";
 import IssueStatusBadge from "../components/IssueStatusBadge";
 import { Issue } from "@prisma/client";
+import IssueActions from "./IssueActions";
+
+
 
 // interface Issue {
 //   id: number;
@@ -14,11 +16,7 @@ import { Issue } from "@prisma/client";
 const IssuesClient = ({ issues }: { issues: Issue[] }) => {
   return (
     <div>
-      <div className="mb-5">
-        <Button>
-          <Link href="/issues/new">New Issue</Link>
-        </Button>
-      </div>
+      <IssueActions/>
       <Table.Root variant="surface">
         <Table.Header>
           <Table.Row>
@@ -43,7 +41,7 @@ const IssuesClient = ({ issues }: { issues: Issue[] }) => {
               <Table.Cell className="hidden md:table-cell">
                 <IssueStatusBadge status={issue.status} />
               </Table.Cell>
-              <Table.Cell className="hidden md:table-cell">
+              <Table.Cell className="hidden md:table-cell ">
                 {issue.createdAt.toDateString()}
               </Table.Cell>
             </Table.Row>
