@@ -3,7 +3,8 @@ import { Table } from "@radix-ui/themes";
 import IssueStatusBadge from "../components/IssueStatusBadge";
 import { Issue } from "@prisma/client";
 import IssueActions from "./IssueActions";
-import Link from "next/link";
+import Link from "../components/Link";
+
 
 // interface Issue {
 //   id: number;
