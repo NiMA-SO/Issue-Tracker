@@ -43,7 +43,7 @@ const NewIssuePage = () => {
   });
 
   return (
-    <Flex direction={"column"} className="container mx-auto space-y-4">
+    <Flex direction={"column"} className="max-w-xl space-y-4">
       {error && (
         <Callout.Root color="red" className="max-w-[600px]">
           <Callout.Text>{error}</Callout.Text>
