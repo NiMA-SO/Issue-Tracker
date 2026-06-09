@@ -1,7 +1,8 @@
 "use client";
 import { Button, Callout, Flex, Text, TextField } from "@radix-ui/themes";
 import React, { useState } from "react";
-import SimpleMDE from "react-simplemde-editor";
+import dynamic from "next/dynamic";
+// import SimpleMDE from "react-simplemde-editor";
 import { useForm, Controller } from "react-hook-form";
 import axios from "axios";
 import { useRouter } from "next/navigation";
@@ -16,6 +17,9 @@ import Spinner from "@/app/components/Spinner";
 //   title: string;
 //   description: string;
 // }
+const SimpleMDE = dynamic(() => import("react-simplemde-editor"), {
+  ssr: false,
+});
 type IssueForm = z.infer<typeof createIssueSchema>;
 
 const NewIssuePage = () => {
