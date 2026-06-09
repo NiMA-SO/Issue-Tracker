@@ -2,7 +2,6 @@ import { prisma } from "@/prisma/client";
 import { notFound } from "next/navigation";
 import IssueDetailClient from "./IssueDetailClient";
 
-
 interface Props {
   params: { id: string };
 }
@@ -12,7 +11,6 @@ const IssueDetailPage = async ({ params }: Props) => {
     where: { id: parseInt(params.id) },
   });
   if (!issue) notFound();
-
 
   return <IssueDetailClient issue={issue} />;
 };

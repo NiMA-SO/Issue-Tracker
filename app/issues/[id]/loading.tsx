@@ -1,6 +1,5 @@
 "use client";
-import { Box, Flex, Card, Skeleton } from "@radix-ui/themes";
-import React from "react";
+import { Box, Card, Flex, Skeleton } from "@radix-ui/themes";
 
 const LoadingIssueDetailPage = () => {
   return (
