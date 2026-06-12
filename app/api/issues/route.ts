@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/prisma/client";
-import { createIssueSchema } from "../../validationSchemas";
+import { issueSchema } from "../../validationSchemas";
 
 export async function POST(request: NextRequest) {
   const body = await request.json();
-  const valdation = createIssueSchema.safeParse(body);
+  const valdation = issueSchema.safeParse(body);
   if (!valdation.success)
     return NextResponse.json(valdation.error.format(), { status: 400 });
 
