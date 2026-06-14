@@ -8,4 +8,6 @@ const IssuesPage = async () => {
   return <IssuesClient issues={issues} />;
 };
 
+export const dynamic = "force-dynamic";
+
 export default IssuesPage;
