@@ -1,17 +1,21 @@
 "use client";
 import { Issue } from "@prisma/client";
-import { Box, Grid } from "@radix-ui/themes";
+import { Box, Flex, Grid } from "@radix-ui/themes";
 import EditIssueButton from "./EditIssueButton";
 import IssueDetails from "./IssueDetails";
+import DeleteIssueButton from "./DeleteIssueButton";
 
 const IssueDetailClient = ({ issue }: { issue: Issue }) => {
   return (
-    <Grid columns={{ initial: "1", md: "2" }} gap="5">
-      <Box className="space-y-3">
-        <IssueDetails issue={issue}/>
+    <Grid columns={{ initial: "1", sm: "5" }} gap="5">
+      <Box className="space-y-3 md:col-span-4">
+        <IssueDetails issue={issue} />
       </Box>
       <Box>
-        <EditIssueButton issueId={issue.id} />
+        <Flex direction={'column'} gap={'4'} justify={'center'}>
+          <EditIssueButton issueId={issue.id} />
+          <DeleteIssueButton issueId={issue.id} />
+        </Flex>
       </Box>
     </Grid>
   );
