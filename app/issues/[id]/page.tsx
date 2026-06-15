@@ -1,4 +1,5 @@
 import { prisma } from "@/prisma/client";
+import "@radix-ui/themes/styles.css";
 import { notFound } from "next/navigation";
 import IssueDetailClient from "./IssueDetailClient";
 
