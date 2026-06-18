@@ -9,7 +9,7 @@ const NavBar = () => {
 
   const link = [
     { label: "Dashboard", href: "/" },
-    { label: "Issues", href: "/issues" },
+    { label: "Issues", href: "/issues/list" },
   ];
   return (
     <nav className="flex gap-8 border-b-2 mb-4 px-4 h-[50px] items-center">
