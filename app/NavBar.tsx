@@ -1,7 +1,7 @@
 "use client";
-import { Box } from "@radix-ui/themes";
+import { Box, Button } from "@radix-ui/themes";
 import classNames from "classnames";
-import { useSession } from "next-auth/react";
+import { signOut, useSession } from "next-auth/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AiFillBug } from "react-icons/ai";
@@ -43,7 +43,8 @@ const NavBar = () => {
       </ul>
       <Box>
         {status === "authenticated" && (
-          <Link href={"/api/auth/signout"}>Log Out</Link>
+          // <Link href={"/api/auth/signout"}>Log Out</Link>
+          <Button onClick={() => signOut({ callbackUrl: "/" })}>Log Out</Button>
         )}
         {status === "unauthenticated" && <Link href={"/login"}>Login</Link>}
       </Box>
