@@ -32,7 +32,9 @@ export const authOptions: AuthOptions = {
         return {
           id: user.id.toString(),
           username: user.username,
+          email: user.email,
           userType: user.userType,
+          profile: user.profile,
         };
       },
     }),
@@ -43,14 +45,18 @@ export const authOptions: AuthOptions = {
       if (user) {
         token.id = user.id;
         token.username = user.username;
+        token.email = user.email;
         token.userType = user.userType;
+        token.profile = user.profile;
       }
       return token;
     },
     async session({ session, token }: any) {
       session.user.id = token.id as string;
       session.user.username = token.username as string;
+      session.user.email = token.email as string;
       session.user.userType = token.userType as string;
+      session.user.profile = token.profile as string;
 
       return session;
     },
