@@ -6,6 +6,7 @@ import {
   Container,
   DropdownMenu,
   Flex,
+  Skeleton,
   Text,
 } from "@radix-ui/themes";
 import classNames from "classnames";
@@ -68,9 +69,9 @@ const NavLinks = () => {
 const AuthStatus = () => {
   const { status, data: session } = useSession();
 
-  if (status == "loading") return null;
+  if (status == "loading") return <Skeleton height={"32px"} >Login</Skeleton>;
 
-  if (status == "unauthenticated") return <Link className="nav-link" href={"/login"}>Login</Link>;
+  if (status == "unauthenticated") return <Link className="nav-link h-8 flex items-center" href={"/login"}>Login</Link>;
 
   return (
     <Box>
