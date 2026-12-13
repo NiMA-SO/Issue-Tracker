@@ -4,19 +4,28 @@ import { Box, Flex, Grid } from "@radix-ui/themes";
 import EditIssueButton from "./EditIssueButton";
 import IssueDetails from "./IssueDetails";
 import DeleteIssueButton from "./DeleteIssueButton";
+import { Session } from "next-auth";
 
-const IssueDetailClient = ({ issue }: { issue: Issue }) => {
+const IssueDetailClient = ({
+  issue,
+  session,
+}: {
+  issue: Issue;
+  session: Session | null;
+}) => {
   return (
     <Grid columns={{ initial: "1", sm: "5" }} gap="5">
       <Box className="space-y-3 md:col-span-4">
         <IssueDetails issue={issue} />
       </Box>
-      <Box>
-        <Flex direction={'column'} gap={'4'} justify={'center'}>
-          <EditIssueButton issueId={issue.id} />
-          <DeleteIssueButton issueId={issue.id} />
-        </Flex>
-      </Box>
+      {session && (
+        <Box>
+          <Flex direction={"column"} gap={"4"} justify={"center"}>
+            <EditIssueButton issueId={issue.id} />
+            <DeleteIssueButton issueId={issue.id} />
+          </Flex>
+        </Box>
+      )}
     </Grid>
   );
 };
