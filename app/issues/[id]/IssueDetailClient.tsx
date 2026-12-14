@@ -5,6 +5,7 @@ import EditIssueButton from "./EditIssueButton";
 import IssueDetails from "./IssueDetails";
 import DeleteIssueButton from "./DeleteIssueButton";
 import { Session } from "next-auth";
+import AssigneeSelect from "./AssigneeSelect";
 
 const IssueDetailClient = ({
   issue,
@@ -21,6 +22,7 @@ const IssueDetailClient = ({
       {session && (
         <Box>
           <Flex direction={"column"} gap={"4"} justify={"center"}>
+            <AssigneeSelect/>
             <EditIssueButton issueId={issue.id} />
             <DeleteIssueButton issueId={issue.id} />
           </Flex>
