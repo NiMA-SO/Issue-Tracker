@@ -22,7 +22,7 @@ const IssueDetailClient = ({
       {session && (
         <Box>
           <Flex direction={"column"} gap={"4"} justify={"center"}>
-            <AssigneeSelect/>
+            <AssigneeSelect issue={issue} />
             <EditIssueButton issueId={issue.id} />
             <DeleteIssueButton issueId={issue.id} />
           </Flex>
