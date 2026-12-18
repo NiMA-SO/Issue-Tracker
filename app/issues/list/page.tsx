@@ -1,10 +1,10 @@
 // app/issues/page.tsx (Server Component - بدون 'use client')
 import { prisma } from "@/prisma/client";
 import IssuesClient from "./IssuesClient";
-import { Status } from "@prisma/client";
+import { Issue, Status } from "@prisma/client";
 
 interface Props {
-  searchParams: { status: Status };
+  searchParams: { status: Status, orderBy : keyof Issue };
 }
 
 const IssuesPage = async ({ searchParams }: Props) => {
@@ -20,7 +20,7 @@ const IssuesPage = async ({ searchParams }: Props) => {
     },
   });
 
-  return <IssuesClient issues={issues} />;
+  return <IssuesClient issues={issues} searchParams={searchParams} />;
 };
 
 export const dynamic = "force-dynamic";

@@ -1,9 +1,10 @@
 "use client";
 import { IssueStatusBadge, Link } from "@/app/components";
-import { Issue } from "@prisma/client";
+import { Issue, Status } from "@prisma/client";
 import { Table } from "@radix-ui/themes";
 import IssueActions from "./IssueActions";
-
+import NextLink from "next/link";
+import { ArrowUpIcon } from "@radix-ui/react-icons";
 // interface Issue {
 //   id: number;
 //   title: string;
@@ -11,20 +12,54 @@ import IssueActions from "./IssueActions";
 //   createdAt: Date;
 // }
 
-const IssuesClient = ({ issues }: { issues: Issue[] }) => {
+type SortField = "title" | "status" | "createdAt";
+
+interface SearchParams {
+  status?: Status;
+  orderBy?: SortField;
+}
+
+interface Props {
+  issues: Issue[];
+  searchParams: SearchParams;
+}
+
+const IssuesClient = ({ issues, searchParams }: Props) => {
+  const columns: {
+    label: string;
+    value: keyof Issue;
+    className?: string;
+  }[] = [
+    { label: "issue", value: "title" },
+    { label: "Status", value: "status", className: "hidden md:table-cell" },
+    { label: "Created", value: "createdAt", className: "hidden md:table-cell" },
+  ];
+
   return (
     <div>
       <IssueActions />
       <Table.Root variant="surface">
         <Table.Header>
           <Table.Row>
-            <Table.ColumnHeaderCell>Issue</Table.ColumnHeaderCell>
-            <Table.ColumnHeaderCell className="hidden md:table-cell">
-              Status
-            </Table.ColumnHeaderCell>
-            <Table.ColumnHeaderCell className="hidden md:table-cell">
-              Created
-            </Table.ColumnHeaderCell>
+            {columns.map((column) => (
+              <Table.ColumnHeaderCell
+                className={column.className}
+                key={column.value}
+              >
+                <NextLink
+                  href={{
+                    pathname: "/issues/list",
+                    query: {
+                      ...searchParams,
+                      orderBy: column.value,
+                    },
+                  }}
+                >
+                  {column.label}
+                </NextLink>
+                {column.value === searchParams.orderBy && <ArrowUpIcon className="inline ml-1" />}
+              </Table.ColumnHeaderCell>
+            ))}
           </Table.Row>
         </Table.Header>
         <Table.Body>
