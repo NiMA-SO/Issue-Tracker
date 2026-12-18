@@ -12,11 +12,10 @@ import { ArrowUpIcon } from "@radix-ui/react-icons";
 //   createdAt: Date;
 // }
 
-type SortField = "title" | "status" | "createdAt";
 
 interface SearchParams {
-  status?: Status;
-  orderBy?: SortField;
+  status: Status;
+  orderBy: keyof Issue;
 }
 
 interface Props {
