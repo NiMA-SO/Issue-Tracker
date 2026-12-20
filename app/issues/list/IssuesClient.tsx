@@ -49,8 +49,8 @@ const IssuesClient = ({ issues, searchParams }: Props) => {
                   href={{
                     pathname: "/issues/list",
                     query: {
-                      ...searchParams,
-                      orderBy: column.value,
+                      ...(searchParams.status && { status: searchParams.status }),
+                      ...(column.value !== searchParams.orderBy && { orderBy: column.value }),
                     },
                   }}
                 >
