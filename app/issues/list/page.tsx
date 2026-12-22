@@ -7,7 +7,11 @@ const sortableFields = ["title", "status", "createdAt"] as const;
 type SortField = (typeof sortableFields)[number];
 
 interface Props {
-  searchParams: { status: Status; orderBy: keyof Issue };
+  searchParams: {
+    status: Status;
+    orderBy: keyof Issue;
+    page: string;
+  };
 }
 
 const IssuesPage = async ({ searchParams }: Props) => {
@@ -16,6 +20,8 @@ const IssuesPage = async ({ searchParams }: Props) => {
   const status = statuses.includes(searchParams.status)
     ? searchParams.status
     : undefined;
+
+  const where = { status };
 
   // Validate orderBy
   const orderByField: SortField = sortableFields.includes(
@@ -35,14 +41,27 @@ const IssuesPage = async ({ searchParams }: Props) => {
   //   ? { [searchParams.orderBy]: "asc" }
   //   : undefined;
 
+  const page = parseInt(searchParams.page) || 1;
+  const pageSize = 10;
+
   const issues = await prisma.issue.findMany({
-    where: {
-      status,
-    },
+    where,
     orderBy,
+    skip: (page - 1) * pageSize,
+    take: pageSize,
   });
 
-  return <IssuesClient issues={issues} searchParams={searchParams} />;
+  const issueCount = await prisma.issue.count({ where })
+
+  return (
+    <IssuesClient
+      issues={issues}
+      searchParams={searchParams}
+      page={page}
+      pageSize={pageSize}
+      issueCount={issueCount}
+    />
+  );
 };
 
 export const dynamic = "force-dynamic";

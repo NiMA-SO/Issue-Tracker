@@ -5,13 +5,13 @@ import { Table } from "@radix-ui/themes";
 import IssueActions from "./IssueActions";
 import NextLink from "next/link";
 import { ArrowUpIcon } from "@radix-ui/react-icons";
+import Pagination from "@/app/components/Pagination";
 // interface Issue {
 //   id: number;
 //   title: string;
 //   status: string;
 //   createdAt: Date;
 // }
-
 
 interface SearchParams {
   status: Status;
@@ -21,9 +21,18 @@ interface SearchParams {
 interface Props {
   issues: Issue[];
   searchParams: SearchParams;
+  page: number;
+  pageSize: number;
+  issueCount: any;
 }
 
-const IssuesClient = ({ issues, searchParams }: Props) => {
+const IssuesClient = ({
+  issues,
+  searchParams,
+  page,
+  pageSize,
+  issueCount,
+}: Props) => {
   const columns: {
     label: string;
     value: keyof Issue;
@@ -49,14 +58,20 @@ const IssuesClient = ({ issues, searchParams }: Props) => {
                   href={{
                     pathname: "/issues/list",
                     query: {
-                      ...(searchParams.status && { status: searchParams.status }),
-                      ...(column.value !== searchParams.orderBy && { orderBy: column.value }),
+                      ...(searchParams.status && {
+                        status: searchParams.status,
+                      }),
+                      ...(column.value !== searchParams.orderBy && {
+                        orderBy: column.value,
+                      }),
                     },
                   }}
                 >
                   {column.label}
                 </NextLink>
-                {column.value === searchParams.orderBy && <ArrowUpIcon className="inline ml-1" />}
+                {column.value === searchParams.orderBy && (
+                  <ArrowUpIcon className="inline ml-1" />
+                )}
               </Table.ColumnHeaderCell>
             ))}
           </Table.Row>
@@ -80,6 +95,7 @@ const IssuesClient = ({ issues, searchParams }: Props) => {
           ))}
         </Table.Body>
       </Table.Root>
+      <Pagination pageSize={pageSize} currentPage={page} itemCount={issueCount} />
     </div>
   );
 };
