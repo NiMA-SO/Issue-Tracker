@@ -1,7 +1,7 @@
 // app/issues/page.tsx (Server Component - بدون 'use client')
 import { prisma } from "@/prisma/client";
-import IssuesClient from "./IssuesClient";
 import { Issue, Status } from "@prisma/client";
+import IssuesClient from "./IssuesClient";
 
 const sortableFields = ["title", "status", "createdAt"] as const;
 type SortField = (typeof sortableFields)[number];
