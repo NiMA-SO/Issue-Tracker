@@ -1,9 +1,9 @@
 import { prisma } from "@/prisma/client";
-import IssueSummary from "./IssueSummary";
-import IssueChart from "./IssueChart";
+import HomeClient from "./HomeClient";
+
 
 export default async function Home() {
-  const open = await prisma.issue.count({
+    const open = await prisma.issue.count({
     where: { status: "OPEN" },
   });
 
@@ -14,5 +14,21 @@ export default async function Home() {
   const closed = await prisma.issue.count({
     where: { status: "CLOSED" },
   });
-  return <IssueChart open={open} inProgress={inProgress} closed={closed} />;
+
+    const issues = await prisma.issue.findMany({
+    orderBy: { createdAt: "desc" },
+    take: 5,
+    include: {
+      assignedToUser: {
+        select: {
+          profile: true,
+        },
+      },
+    },
+  });
+
+
+  return (
+    <HomeClient closed={closed} inProgress={inProgress} open={open} issues={issues}/>
+  );
 }
