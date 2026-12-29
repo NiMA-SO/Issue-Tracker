@@ -2,6 +2,7 @@
 import { prisma } from "@/prisma/client";
 import { Issue, Status } from "@prisma/client";
 import IssuesClient from "./IssuesClient";
+import { Metadata } from "next";
 
 const sortableFields = ["title", "status", "createdAt"] as const;
 type SortField = (typeof sortableFields)[number];
@@ -65,5 +66,11 @@ const IssuesPage = async ({ searchParams }: Props) => {
 };
 
 export const dynamic = "force-dynamic";
+
+
+export const metadata: Metadata = {
+  title: 'Issue Tracker - Issue List',
+  description: 'View all project issues'
+}
 
 export default IssuesPage;

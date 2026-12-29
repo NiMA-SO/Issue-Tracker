@@ -1,5 +1,6 @@
 import { prisma } from "@/prisma/client";
 import HomeClient from "./HomeClient";
+import { Metadata } from "next";
 
 
 export default async function Home() {
@@ -31,4 +32,10 @@ export default async function Home() {
   return (
     <HomeClient closed={closed} inProgress={inProgress} open={open} issues={issues}/>
   );
+}
+
+
+export const metadata: Metadata = {
+  title: 'Issue Tracker - Dashboard',
+  description: 'View a summary of project issues'
 }
